@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backgammon stacking runs</title>
+<meta name="claude:search" content="Animated walkthrough of a backgammon video-recording task: six recording runs where checkers are stacked on every empty point with the top checker in different offset positions. Shows a top-down board, a side close-up of the stack, and the camera framing for each run. Resembles a sports playbook or a step-by-step instruction animation.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, practical instructions for someone about to film.
+   IDEA: a coach's playbook card — the board plus a close-up of the move.
+   PICTURE: the animated board inside a camera viewfinder, stack moving point to point.
+   COLOUR and TYPE: felt green and wood, cream checkers, yellow highlight; Archivo + Inter.
+   LAYOUT: run tabs, then board + close-up side by side, then the run table and open questions. */
+:root{color-scheme:light dark;--bg:light-dark(#f3ece0,#0f241b);--ink:light-dark(#1d1a16,#efe6d6);--mute:light-dark(#5d544a,#b5a993);--card:light-dark(#fffaf1,#173428);--line:light-dark(#d9cdb8,#2b4a3c);--felt:#1f5a43;--frame:#5b341c;--acc:#ffcc33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:24px;margin-top:1.6em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--felt);color:#fff;border-color:var(--felt)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.vfwrap{background:#0b0b0b;border-radius:18px;padding:14px;display:flex;justify-content:center;align-items:center}
+.vf{position:relative;width:100%;aspect-ratio:16/9;border:2px solid #444;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:900px;background:#2a2622}
+.vf.portrait{aspect-ratio:9/16;width:min(100%,330px)}
+.vf .rec{position:absolute;top:8px;left:10px;color:#fff;font:600 13px Inter;display:flex;gap:6px;align-items:center;z-index:2}
+.vf .rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#e33}
+#board{width:86%;transition:transform .8s}
+.vf.portrait #board{width:92%}
+.ck{transition:transform .7s ease,opacity .4s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.now{font:700 20px/1.25 Archivo,sans-serif;margin:4px 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+#side{width:100%;max-width:380px;height:auto;display:block;margin:10px 0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+ol.steps{padding-left:1.3em;margin:12px 0 0}ol.steps li{margin:4px 0;color:var(--mute)}ol.steps li.on{color:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}
+.q li{margin:6px 0;max-width:75ch}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ck,#board{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="band">
+<h1>Six videos: stack checkers on every empty point</h1>
+<p class="lead">Each run is one video. Set up a random mid-game position, frame the whole board, then build a small stack on each empty point in turn and move the top checker through the positions shown. Pick a run to watch it play out.</p>
+<div class="tabs" id="tabs"></div>
+<div class="stage">
+  <div class="vfwrap"><div class="vf" id="vf"><span class="rec" id="rec">REC</span>
+    <svg id="board" viewBox="0 0 1000 640" role="img" aria-label="Top-down backgammon board"></svg></div></div>
+  <div class="panel">
+    <p class="meta" id="where"></p>
+    <p class="now" id="now"></p>
+    <p class="meta">Close-up from the side</p>
+    <svg id="side" viewBox="0 60 320 80" role="img" aria-label="Side view of the checker stack"></svg>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous step">◀ Back</button>
+      <button id="play">Pause</button>
+      <button id="next" aria-label="Next step">Next ▶</button>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</div>
+<p class="note">The board position is an example. Use a real mid-game position on your board, a different one for each run.</p>
+
+<h2>All six runs</h2>
+<table class="stack"><thead><tr><th>Video</th><th>Checkers</th><th>Colour</th><th>Positions of the top checker on each point</th><th>Camera</th></tr></thead><tbody id="tbl"></tbody></table>
+
+<h2>Every run, the same routine</h2>
+<ol class="q">
+<li>Set up a new random position that looks like the middle of a real game.</li>
+<li>Set the camera at a new angle. Alternate: half the videos with the phone held vertical, half horizontal. All four corners of the board must be in the shot the whole time.</li>
+<li>Start on the top-left point, as seen by the camera. Build the stack at the edge of the point.</li>
+<li>Go through each top-checker position, then move the stack to the next empty point. Repeat until every empty point is done.</li>
+<li>Stop recording. The next video uses the other colour.</li>
+</ol>
+
+<h2>Worth checking with Claudiu before you film</h2>
+<ul class="q">
+<li>For the 3-checker runs, does the top checker first sit exactly on one bottom checker before you slide it to the middle? This page assumes yes.</li>
+<li>"Lowest" checker: this page takes it as the one nearest the board edge.</li>
+<li>Order of empty points: this page goes along the top row left to right, then the bottom row. Ask if order matters.</li>
+<li>For the 2-bottom, 2-top runs no offsets were given, so each top checker just sits on one bottom checker.</li>
+<li>"Vertical/horizontal" could mean phone orientation (portrait/landscape) or camera looking straight down vs from the side. This page shows phone orientation.</li>
+</ul>
+<p>Send him the first six videos; he said more instructions come once these look right.</p>
+</div>
+
+<script>
+{
+const R=30,PW=75,BX=20,BAR=60,H=640,NS='http://www.w3.org/2000/svg';
+const TYPES={
+ 3:{bottom:[0,1],tops:[[0],[0.5]],what:'3 checkers: 2 bottom, 1 top',names:['Top checker sits on checker 1','Slide the top checker into the middle of the two']},
+ 4:{bottom:[0,1,2],tops:[[0],[0.5],[1],[1.5]],what:'4 checkers: 3 bottom, 1 top',names:['Top flush with checker 1 (the lowest)','Top between checkers 1 and 2','Top flush with checker 2','Top between checkers 2 and 3']},
+ 22:{bottom:[0,1],tops:[[0,1]],what:'4 checkers: 2 bottom, 2 top',names:['One checker stacked on each bottom checker']}
+};
+const RUNS=[[3,'w'],[3,'b'],[4,'w'],[4,'b'],[22,'w'],[22,'b']].map(([t,c],i)=>({t,c,n:i+1,port:i%2===1,seed:7+i*101}));
+const COL={w:{f:'#f4ede0',s:'#9b8f7c'},b:{f:'#1c1c1c',s:'#5a5a5a'}};
+const cname=c=>c==='w'?'White':'Black';
+const $=id=>document.getElementById(id);
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const colX=c=>BX+(c<6?c*PW:6*PW+BAR+(c-6)*PW)+PW/2;
+const isTop=i=>i<12, ptX=i=>colX(i%12);
+const slotY=(i,s)=>isTop(i)?BX+R+2+s*2*R:H-BX-R-2-s*2*R;
+
+function position(rnd){
+  const pts=Array(24).fill(null);
+  for(const c of['w','b']){
+    let left=15-Math.floor(rnd()*3);
+    const free=[...Array(24).keys()].filter(i=>!pts[i]).sort(()=>rnd()-.5);
+    const use=free.slice(0,5+Math.floor(rnd()*3));
+    use.forEach(i=>pts[i]={c,n:1});left-=use.length;
+    while(left>0){const i=use[Math.floor(rnd()*use.length)];if(pts[i].n<5){pts[i].n++;left--}}
+  }
+  return pts;
+}
+const tri=i=>{const x=ptX(i),y0=isTop(i)?BX:H-BX,y1=isTop(i)?BX+270:H-BX-270;return`${x-PW/2+2},${y0} ${x+PW/2-2},${y0} ${x},${y1}`};
+const disc=(c,extra='')=>`<circle r="${R-2}" fill="${COL[c].f}" stroke="${COL[c].s}" stroke-width="3" ${extra}/><circle r="${R-11}" fill="none" stroke="${COL[c].s}" stroke-width="1.5" opacity=".6"/>`;
+
+const board=$('board'),side=$('side');
+let run,steps,idx,timer=null,playing=true;
+
+function build(r){
+  run=r;const T=TYPES[r.t],rnd=rng(r.seed),pts=position(rnd);
+  let s=`<defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="6" dy="8" stdDeviation="4" flood-opacity=".55"/></filter></defs>
+  <rect width="1000" height="640" rx="18" fill="var(--frame)"/>
+  <rect x="${BX}" y="${BX}" width="450" height="600" fill="var(--felt)"/><rect x="${BX+510}" y="${BX}" width="450" height="600" fill="var(--felt)"/>`;
+  for(let i=0;i<24;i++)s+=`<polygon points="${tri(i)}" fill="${(i+(isTop(i)?0:1))%2?'#8c2f22':'#d9b98a'}"/>`;
+  s+=`<polygon id="hl" points="" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>{if(p)for(let k=0;k<p.n;k++)s+=`<g transform="translate(${ptX(i)},${slotY(i,k)})">${disc(p.c)}</g>`});
+  for(const[x,y]of[[8,8],[992,8],[8,632],[992,632]])s+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--acc)"/>`;
+  const nB=T.bottom.length,nT=T.tops[0].length;
+  for(let k=0;k<nB;k++)s+=`<g class="ck" id="b${k}">${disc(r.c)}</g>`;
+  for(let k=0;k<nT;k++)s+=`<g class="ck" id="t${k}">${disc(r.c,'filter="url(#sh)" stroke-width="5"')}</g>`;
+  board.innerHTML=s;
+  const sc=COL[r.c];let v=`<rect x="0" y="116" width="320" height="24" fill="var(--felt)"/><text x="6" y="133" font-size="12" fill="#fff">board edge ◀</text>`;
+  for(let k=0;k<nB;k++)v+=`<rect class="ck" id="sb${k}" width="62" height="16" rx="6" fill="${sc.f}" stroke="${sc.s}" stroke-width="2"/>`;
+  for(let k=0;k<nT;k++)v+=`<rect class="ck" id="st${k}" width="62" height="16" rx="6" fill="${sc.f}" stroke="var(--acc)" stroke-width="3"/>`;
+  side.innerHTML=v;
+  const empties=[...Array(24).keys()].filter(i=>!pts[i]);
+  steps=[];empties.forEach((p,k)=>{steps.push({p,k,ph:-1,of:empties.length});T.tops.forEach((_,j)=>steps.push({p,k,ph:j,of:empties.length}))});
+  const vf=$('vf');vf.classList.toggle('portrait',r.port);
+  const tilt=(rnd()*24).toFixed(0),turn=(rnd()*10-5).toFixed(1);
+  board.style.transform=`rotateX(${tilt}deg) rotate(${turn}deg)`;
+  $('rec').textContent=`REC · video ${r.n} · ${r.port?'vertical':'horizontal'}`;
+  $('steps').innerHTML=['Place the bottom checkers',...T.names,'Move the stack to the next empty point'].map(t=>`<li>${t}</li>`).join('');
+  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===r.n-1));
+  idx=0;show();
+}
+const put=(el,x,y,sc,op)=>{el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;el.style.opacity=op};
+function show(){
+  const st=steps[idx],T=TYPES[run.t],p=st.p,x=ptX(p);
+  $('hl').setAttribute('points',tri(p));
+  T.bottom.forEach((s,k)=>{put($('b'+k),x,slotY(p,s),1,1);put($('sb'+k),20+s*66,100,1,1)});
+  const tops=st.ph<0?T.tops[0]:T.tops[st.ph];
+  tops.forEach((s,k)=>{const on=st.ph>=0;put($('t'+k),x+(on?0:30),slotY(p,s)+(on?0:(isTop(p)?-20:20)),on?1.06:1.3,on?1:0);put($('st'+k),20+s*66,on?84:30,1,on?1:0)});
+  const last=idx===steps.length-1;
+  $('where').textContent=`Video ${run.n} · ${cname(run.c)} · ${T.what} · empty point ${st.k+1} of ${st.of}`;
+  $('now').textContent=last?'Last point done: stop recording':st.ph<0?'Place the bottom checkers':T.names[st.ph];
+  const li=[...$('steps').children];li.forEach((l,i)=>l.classList.toggle('on',i===st.ph+1));
+}
+function tick(){if(idx<steps.length-1){idx++;show()}else stop()}
+function start(){playing=true;$('play').textContent='Pause';clearInterval(timer);timer=setInterval(tick,1500)}
+function stop(){playing=false;$('play').textContent='Play';clearInterval(timer)}
+$('tabs').innerHTML=RUNS.map(r=>`<button aria-pressed="false">Video ${r.n}: ${r.t===22?'2+2':r.t} ${cname(r.c).toLowerCase()}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{build(RUNS[i]);start()});
+$('play').onclick=()=>{if(playing)stop();else{if(idx===steps.length-1)idx=0,show();start()}};
+$('next').onclick=()=>{stop();if(idx<steps.length-1)idx++,show()};
+$('prev').onclick=()=>{stop();if(idx>0)idx--,show()};
+$('tbl').innerHTML=RUNS.map(r=>{const T=TYPES[r.t];return`<tr><td>${r.n}</td><td>${T.what}</td><td>${cname(r.c)}</td><td>${T.names.join(' → ')}</td><td>New angle, phone ${r.port?'vertical':'horizontal'}</td></tr>`}).join('');
+build(RUNS[0]);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else start();
+}
+</script>
+</body>
+</html>
